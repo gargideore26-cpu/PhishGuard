@@ -1,0 +1,9 @@
+{
+  "note": "Made-up entries for testing. example.net is a harmless reserved domain, listed so you can see a block in a real tab.",
+  "domains": [
+    "example.net",
+    "phishing.test",
+    "login-paypa1.test",
+    "malware.test"
+  ]
+}
