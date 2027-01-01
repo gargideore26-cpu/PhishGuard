@@ -71,6 +71,7 @@ background.js     redirect rule and toolbar badge
 detection/        address checks, blocklist matching, scoring
 storage/          check history
 popup/            window behind the toolbar icon
+ui/               score meter shared by popup and warning page
 warning/          blocked-site page
 icons/            toolbar icon
 data/             blocklist
