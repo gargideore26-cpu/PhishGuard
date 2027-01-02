@@ -27,6 +27,22 @@
     "HTTPS://PAYPAL-LOGIN.EXAMPLE./",
   ]) check(`lookalike in ${address}`, ids(address), ["lookalike"]);
 
+  // One slip away from a brand name
+  for (const address of [
+    "https://paypall.com/",
+    "https://gooogle.com/",
+    "https://amazn.example/",
+    "https://faecbook.com/",
+    "https://netflux.com/",
+  ]) check(`typo in ${address}`, ids(address), ["typo"]);
+
+  for (const address of [
+    "https://apply.com/",
+    "https://ample.com/",
+    "https://www.paypal.com/",
+    "https://maps.google.de/",
+  ]) check(`no typo in ${address}`, ids(address), []);
+
   // Invalid or non-web addresses
   for (const address of [
     "", "http://", "http://exa mple.com", "javascript:alert(1)",
