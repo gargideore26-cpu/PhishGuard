@@ -39,14 +39,13 @@ function showVerdict(text, style = "") {
 }
 
 async function showCurrentSite() {
-  // activeTab lets us read this tab's URL only after the user
-  // clicks the extension icon.
+  // The host permissions let us read the address of an http or https tab.
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const hostname = getHostname(tab?.url);
 
   setText("host", hostname ?? "Not a website");
   setText("note", "");
-  setText("score", "");
+  showMeter(null);
   showVerdict("");
   document.getElementById("checks").replaceChildren();
   if (!hostname) {
@@ -72,7 +71,8 @@ async function showCurrentSite() {
   const { score, level, reasons } = assessRisk(tab.url, match);
   // A failed check must not produce a clean-looking result.
   const verdict = !complete && score === 0 ? "Check incomplete" : level;
-  setText("score", `Risk ${score}/100`);
+  // No meter for a failed check with nothing found: 0 would look clean.
+  showMeter(!complete && score === 0 ? null : score);
   if (complete) setText("note", ADVICE[level]);
   showVerdict(verdict, score >= 70 ? "danger" : score >= 30 || !complete ? "warn" : "");
   // Only the problems are listed.
