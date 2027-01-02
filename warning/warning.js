@@ -23,8 +23,10 @@ async function showWarning() {
   set("title", "Dangerous site blocked");
   set("host", normalizeDomain(address));
   set("advice", "Don't enter passwords or payment details on this site.");
+  const { score, reasons } = assessRisk(address, match);
+  showMeter(score);
   document.getElementById("reasons").replaceChildren(
-    ...assessRisk(address, match).reasons.map(({ message }) => {
+    ...reasons.map(({ message }) => {
       const item = document.createElement("li");
       item.textContent = message;
       return item;
