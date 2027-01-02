@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "PhishGuard",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Checks the website you are on for signs of phishing.",
   "permissions": [
-    "activeTab",
     "storage",
-    "declarativeNetRequestWithHostAccess"
+    "declarativeNetRequestWithHostAccess",
+    "scripting",
+    "contextMenus"
   ],
   "host_permissions": [
     "http://*/*",
