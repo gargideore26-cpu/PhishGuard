@@ -1,0 +1,122 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  color: #2a1c0a;
+  background: #fbe8e5;
+}
+
+p {
+  margin: 0;
+}
+
+.card {
+  margin: auto;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff6f5;
+  box-shadow: 0 12px 40px rgba(70, 8, 5, 0.18);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 24px;
+  font-size: 13px;
+  color: #ffffff;
+  background: #8e1b14;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+main {
+  padding: 24px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input,
+button {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+}
+
+/* 16px or larger stops phones zooming in on the box. */
+input {
+  padding: 12px 14px;
+  border: 1px solid #f4bdb8;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+button {
+  margin-top: 10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #d32f34;
+  cursor: pointer;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid #1d1d1f;
+  outline-offset: 2px;
+}
+
+#verdict:not(:empty) {
+  margin: 24px 0 0;
+  font-size: 23px;
+}
+
+#verdict.danger {
+  color: #8e1b14;
+}
+
+#host {
+  margin-top: 2px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#checks {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#checks:empty {
+  display: none;
+}
+
+#note:not(:empty) {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #7d705f;
+}
+
+.small {
+  margin-top: 24px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #7d705f;
+}

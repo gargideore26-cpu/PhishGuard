@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>PhishGuard link checker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../ui/meter.css">
+</head>
+<body>
+  <div class="card">
+    <header>
+      <img src="../icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <p class="brand">PhishGuard</p>
+        <p>Check a link before you open it</p>
+      </div>
+    </header>
+
+    <main>
+      <form id="form">
+        <label for="address">Paste a link</label>
+        <input id="address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="paypa1.com/login" required>
+        <button type="submit">Check link</button>
+      </form>
+
+      <section id="result" aria-live="polite">
+        <h1 id="verdict"></h1>
+        <p id="host"></p>
+        <div id="meter" role="meter" aria-label="Risk score" aria-valuemin="0" aria-valuemax="100" hidden>
+          <p class="meter-label"><span>Risk score</span><span id="meter-value"></span></p>
+          <div class="meter-track"><div id="meter-fill"></div></div>
+        </div>
+        <ul id="checks"></ul>
+        <p id="note"></p>
+      </section>
+
+      <p class="small">The link is checked in your browser. It isn't opened or sent anywhere. PhishGuard looks only at the address, and its blocklist holds test entries, so don't rely on it for protection.</p>
+    </main>
+  </div>
+
+  <script src="../detection/urlAnalyzer.js"></script>
+  <script src="../detection/domainChecker.js"></script>
+  <script src="../detection/riskScorer.js"></script>
+  <script src="../ui/meter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
