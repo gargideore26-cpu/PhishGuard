@@ -61,6 +61,37 @@ function unswap(word) {
   return [base.replace(/1/g, "l"), base.replace(/1/g, "i")];
 }
 
+// True if the words differ by one slip: a letter added, missing or
+// wrong, or two neighbours swapped.
+function isOneTypoAway(word, brand) {
+  if (word === brand || Math.abs(word.length - brand.length) > 1) return false;
+  let i = 0;
+  while (word[i] === brand[i]) i++;
+  const rest = (text, skip) => text.slice(i + skip);
+  if (word.length > brand.length) return rest(word, 1) === rest(brand, 0);
+  if (word.length < brand.length) return rest(word, 0) === rest(brand, 1);
+  const swapped = word[i] === brand[i + 1] && word[i + 1] === brand[i];
+  return rest(word, 1) === rest(brand, 1) || (swapped && rest(word, 2) === rest(brand, 2));
+}
+
+// Short names are skipped: too many real words sit one letter from
+// "apple" (apply, ample).
+const MIN_TYPO_LENGTH = 6;
+
+function findMisspelledBrand(hostname, domain) {
+  // Encoded non-English labels (xn--) aren't real words, so skip them.
+  const words = hostname
+    .split(".")
+    .filter((label) => !label.startsWith("xn--"))
+    .flatMap((label) => label.split("-"));
+  for (const brand of Object.keys(BRANDS)) {
+    if (brand.length < MIN_TYPO_LENGTH || BRANDS[brand].includes(domain)) continue;
+    const word = words.find((candidate) => isOneTypoAway(candidate, brand));
+    if (word) return { word, brand };
+  }
+  return null;
+}
+
 // Addresses that point back to your own computer.
 function isLoopback(hostname) {
   return hostname === "[::1]" || /^127\.\d+\.\d+\.\d+$/.test(hostname);
@@ -112,6 +143,11 @@ function analyzeUrl(address) {
     const brand = findImitatedBrand(hostname, domain);
     if (brand) {
       flag("lookalike", `Mentions "${brand}", but the domain is ${domain}.`);
+    } else {
+      const typo = findMisspelledBrand(hostname, domain);
+      if (typo) {
+        flag("typo", `"${typo.word}" is one typo away from "${typo.brand}".`);
+      }
     }
   }
 

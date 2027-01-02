@@ -5,6 +5,7 @@
 const POINTS = {
   "at-sign": 40,
   "lookalike": 40,
+  "typo": 40,
   "ip-address": 35,
   "punycode": 25,
   "subdomains": 20,
